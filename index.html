@@ -201,6 +201,104 @@ input,button{user-select:auto;-webkit-user-select:auto}
 <link href="https://fonts.googleapis.com/css2?family=Faster+One&family=Archivo+Black&display=swap" rel="stylesheet">
 </head>
 <body>
+<script>
+(function(){
+  const anti=document.createElement('style');
+  anti.textContent='html,body{overscroll-behavior:none}';
+  document.head.appendChild(anti);
+
+  const vexStyle=document.createElement('style');
+  vexStyle.textContent='#vexbar{position:fixed;top:0;left:0;height:4px;width:0;background:#000;z-index:99999;opacity:0;transition:width .4s ease,opacity .3s}';
+  document.head.appendChild(vexStyle);
+
+  const vexbar=document.createElement('div');
+  vexbar.id='vexbar';
+  document.body.appendChild(vexbar);
+  function jalan(){
+    vexbar.style.opacity='1';
+    vexbar.style.width='0';
+    requestAnimationFrame(()=>vexbar.style.width='85%');
+    setTimeout(()=>{vexbar.style.width='100%';setTimeout(()=>vexbar.style.opacity='0',350)},2500);
+  }
+  document.addEventListener('click',function(e){
+    const t=e.target.closest('a,button');
+    if(!t)return;
+    if(t.tagName==='A'&&(!t.getAttribute('href')||t.getAttribute('href').startsWith('#')))return;
+    jalan();
+  });
+  document.addEventListener('submit',jalan);
+
+  var urls="https://i.postimg.cc/02SBNb43/IMG-20270101-WA9103.jpg https://i.postimg.cc/0jfrc97Y/IMG-20261228-WA0053.webp https://i.postimg.cc/1XH30QNr/IMG-20261229-WA8937.jpg https://i.postimg.cc/28gKdX4p/IMG-20261229-WA0933.jpg https://i.postimg.cc/28kDnQyb/IMG-20261228-WA0049.webp https://i.postimg.cc/2SJV5kmm/IMG-20261228-WA6001.jpg https://i.postimg.cc/2jcd83Fv/IMG-20261227-WA0583.webp https://i.postimg.cc/3JTGg8zg/IMG-20261229-WA3690.jpg https://i.postimg.cc/3JhBK5CY/IMG-20261229-WA7296.jpg https://i.postimg.cc/3W59CCCj/IMG-20261228-WA0059.webp https://i.postimg.cc/3r2Ms4MH/IMG-20261227-WA0596.webp https://i.postimg.cc/3wTYD3jS/IMG-20261229-WA0521.jpg https://i.postimg.cc/503Mrg2y/IMG-20261228-WA0064.webp https://i.postimg.cc/52WQcND2/IMG-20270101-WA5979.jpg https://i.postimg.cc/596rZPSz/IMG-20270101-WA4536.jpg https://i.postimg.cc/5t0cFnkF/IMG-20261227-WA0615.webp https://i.postimg.cc/5yvDVtsq/IMG-20261228-WA0060.webp https://i.postimg.cc/66dSyCjr/IMG-20261229-WA0525.webp https://i.postimg.cc/6qDDJhYG/IMG-20261229-WA0313.jpg https://i.postimg.cc/7PV6vYTD/IMG-20261228-WA0054.webp https://i.postimg.cc/7ZpZkKMT/IMG-20261228-WA2317.jpg https://i.postimg.cc/85Xfxdgq/IMG-20270101-WA1539.jpg https://i.postimg.cc/8zZC3Ncc/IMG-20261229-WA0359.webp https://i.postimg.cc/CLhZPrmL/IMG-20261228-WA4160.jpg https://i.postimg.cc/D02zNmQr/IMG-20261228-WA9864.jpg https://i.postimg.cc/DwQJ73K9/IMG-20270101-WA4485.jpg https://i.postimg.cc/G3VfrkXv/IMG-20270101-WA6602.jpg https://i.postimg.cc/GtMK7TX9/IMG-20270101-WA4794.jpg https://i.postimg.cc/HWVNfS9Y/IMG-20261229-WA1813.jpg https://i.postimg.cc/Hk2PGWqm/IMG-20261229-WA1602.jpg https://i.postimg.cc/Hks9ywNm/IMG-20261229-WA7584.jpg https://i.postimg.cc/HnppkhPh/IMG-20261229-WA7481.jpg https://i.postimg.cc/Hsyq0fLG/IMG-20261229-WA0310.jpg https://i.postimg.cc/JhFxmsPh/IMG-20261229-WA0417.jpg https://i.postimg.cc/JhY6n64V/IMG-20261229-WA9871.jpg https://i.postimg.cc/JnTTsT1f/IMG-20261229-WA1048.jpg https://i.postimg.cc/KvpZmQ7q/IMG-20261229-WA0659.jpg https://i.postimg.cc/L80h02QN/IMG-20261229-WA2491.jpg https://i.postimg.cc/MG52MVpc/IMG-20261229-WA0522.jpg https://i.postimg.cc/MGxN8xBc/IMG-20261228-WA0057.webp https://i.postimg.cc/PqhDDrM2/IMG-20270101-WA8017.jpg https://i.postimg.cc/Pxcv9FfL/IMG-20270101-WA4135.jpg https://i.postimg.cc/QtCHgBWL/IMG-20270101-WA6492.jpg https://i.postimg.cc/SQ2S51Kz/IMG-20261229-WA0312.jpg https://i.postimg.cc/T3GTKRJW/IMG-20261229-WA0524.jpg https://i.postimg.cc/TPXVccTZ/IMG-20270101-WA0009.jpg https://i.postimg.cc/WzWTdzMn/IMG-20261228-WA0055.webp https://i.postimg.cc/X7kTD99F/IMG-20261229-WA0531.webp https://i.postimg.cc/XYMsBBbb/IMG-20261229-WA8256.jpg https://i.postimg.cc/XYNyz2jp/IMG-20261229-WA9715.jpg https://i.postimg.cc/XqRFG1TM/IMG-20270101-WA9202.jpg https://i.postimg.cc/XqzDzsm9/IMG-20261229-WA8655.jpg https://i.postimg.cc/Y9y4kLKt/IMG-20261227-WA0585.webp https://i.postimg.cc/ZqsYykf8/IMG-20261227-WA0579.webp https://i.postimg.cc/bJd26jPq/IMG-20270101-WA1548.jpg https://i.postimg.cc/d0kpnzsR/IMG-20261227-WA0581.webp https://i.postimg.cc/fLPk8wx0/IMG-20270101-WA7561.jpg https://i.postimg.cc/fRXg8jKv/IMG-20261229-WA4515.jpg https://i.postimg.cc/fTvvy2B7/IMG-20261229-WA1602.jpg https://i.postimg.cc/fyBbQZBb/IMG-20261228-WA6198.jpg https://i.postimg.cc/g2yK6RmD/IMG-20270101-WA0187.webp https://i.postimg.cc/gJbjvgxm/IMG-20261228-WA7907.jpg https://i.postimg.cc/gkyWFCbx/IMG-20261229-WA0539.webp https://i.postimg.cc/ht9pL4Dw/IMG-20261229-WA1358.jpg https://i.postimg.cc/htSKy46Z/IMG-20261227-WA0580.webp https://i.postimg.cc/jd3j8xDJ/IMG-20261228-WA7631.jpg https://i.postimg.cc/jjm9Jcrb/IMG-20261229-WA0526.webp https://i.postimg.cc/k4PJk4Qw/IMG-20261229-WA2000.jpg https://i.postimg.cc/kGk6gn4h/IMG-20270101-WA7221.jpg https://i.postimg.cc/m2tyZDXG/IMG-20270101-WA1286.jpg https://i.postimg.cc/mrbcDpLt/IMG-20270101-WA8808.jpg https://i.postimg.cc/ncCd8rwG/IMG-20261228-WA0051.webp https://i.postimg.cc/pX5m7tS5/IMG-20270101-WA2396.jpg https://i.postimg.cc/qM36ZCDf/IMG-20270101-WA4302.jpg https://i.postimg.cc/qMp8Pc4X/IMG-20261229-WA3376.jpg https://i.postimg.cc/qRpYhh2X/IMG-20261229-WA6756.jpg https://i.postimg.cc/qvnHTjZb/IMG-20261228-WA0056.webp https://i.postimg.cc/rw7n2WM0/IMG-20270101-WA7092.jpg https://i.postimg.cc/s2HzH5dt/IMG-20261229-WA0523.jpg https://i.postimg.cc/sXHpK9yX/IMG-20261228-WA0052.webp https://i.postimg.cc/sXT5sd7t/IMG-20261229-WA3744.jpg https://i.postimg.cc/sfkL7NYt/IMG-20261229-WA5580.jpg https://i.postimg.cc/sgR0G3dD/IMG-20261229-WA1207.jpg https://i.postimg.cc/tCdBPCCM/IMG-20261229-WA8033.jpg https://i.postimg.cc/tgqSDDgp/IMG-20261229-WA5919.jpg https://i.postimg.cc/vH0mcGyy/IMG-20261229-WA7574.jpg https://i.postimg.cc/x1KSQWrX/IMG-20261229-WA0520.jpg https://i.postimg.cc/y8vnQQRZ/IMG-20261229-WA7853.jpg https://i.postimg.cc/yNHptgpz/IMG-20261229-WA8614.jpg https://i.postimg.cc/ydyGNGFR/IMG-20261228-WA0050.webp https://i.postimg.cc/zG1PHqZ2/IMG-20270101-WA3527.jpg https://i.postimg.cc/zvVxKnvn/IMG-20261229-WA5452.jpg".split(" ");
+  window.vexLoad={done:0,total:urls.length};
+  var idx=0;
+  function next(){
+    if(idx>=urls.length)return;
+    var img=new Image();
+    img.onload=img.onerror=function(){window.vexLoad.done++;next();};
+    img.src=urls[idx++];
+  }
+  for(var k=0;k<6;k++)next();
+
+  if(sessionStorage.getItem('vexraa_splash'))return;
+
+  const font=document.createElement('link');
+  font.rel='stylesheet';
+  font.href='https://fonts.googleapis.com/css2?family=Bangers&display=swap';
+  document.head.appendChild(font);
+
+  const style=document.createElement('style');
+  style.textContent=`
+  #splash{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#fff;transition:opacity .55s ease}
+  #splash.pudar{opacity:0;pointer-events:none}
+  .bar-wrap{position:absolute;left:8%;right:8%;bottom:40%;height:30px;border:5px solid #000;background:#fff;box-shadow:8px 8px 0 #000;transform:rotate(-1.5deg)}
+  #bar{height:100%;width:0;background:repeating-linear-gradient(45deg,#000 0 14px,#fff 14px 28px);transition:width .35s ease}
+  #persen{position:absolute;left:0;right:0;bottom:34%;text-align:center;font-family:Bangers,cursive;font-size:30px;letter-spacing:3px}
+  #judul{position:absolute;left:0;right:0;bottom:50%;text-align:center;font-family:Bangers,cursive;font-size:64px;letter-spacing:4px;color:#fff;-webkit-text-stroke:3px #000;text-shadow:5px 5px 0 #000;z-index:2;white-space:nowrap}
+  #judul span{display:inline-block;opacity:0;will-change:transform,opacity,filter}
+  #judul span.muncul{animation:jatuh .45s cubic-bezier(.2,1.6,.4,1) forwards}
+  @keyframes jatuh{0%{opacity:0;transform:translateY(-180px) rotate(-30deg) scale(2)}60%{opacity:1;transform:translateY(14px) rotate(5deg) scale(.92)}80%{transform:translateY(-8px) rotate(-3deg) scale(1.05)}100%{opacity:1;transform:translateY(0) rotate(-2deg) scale(1)}}
+  #kilat{position:absolute;inset:0;background:#fff;opacity:0;z-index:3;pointer-events:none}
+  #splash.boom #kilat{animation:kilat .45s ease-out forwards}
+  @keyframes kilat{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
+  #splash.boom #judul span{animation:larut .65s cubic-bezier(.2,.7,.3,1) forwards}
+  @keyframes larut{0%{opacity:1;transform:translate(0,0) rotate(-2deg) scale(1);filter:blur(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.25);filter:blur(4px)}}
+  #splash.boom .bar-wrap,#splash.boom #persen{animation:hilang .2s forwards}
+  @keyframes hilang{to{opacity:0}}`;
+  document.head.appendChild(style);
+
+  const splash=document.createElement('div');
+  splash.id='splash';
+  splash.innerHTML=`
+    <div id="judul"><span style="--x:-85px;--y:-35px;--r:-9deg">V</span><span style="--x:-68px;--y:28px;--r:7deg">E</span><span style="--x:-50px;--y:-42px;--r:10deg">X</span><span style="--x:-32px;--y:34px;--r:-8deg">R</span><span style="--x:-14px;--y:-45px;--r:6deg">A</span><span style="--x:5px;--y:38px;--r:-6deg">A</span><span>&nbsp;</span><span style="--x:24px;--y:-40px;--r:8deg">L</span><span style="--x:43px;--y:30px;--r:-9deg">O</span><span style="--x:62px;--y:-32px;--r:7deg">G</span><span style="--x:82px;--y:24px;--r:-10deg">O</span></div>
+    <div class="bar-wrap"><div id="bar"></div></div>
+    <div id="persen">0%</div>
+    <div id="kilat"></div>`;
+  document.body.appendChild(splash);
+
+  const bar=splash.querySelector('#bar'),persen=splash.querySelector('#persen');
+  let p=0;
+  const mulai=Date.now();
+  function loading(){
+    var asli=Math.round(window.vexLoad.done/window.vexLoad.total*100);
+    if(Date.now()-mulai>10000)asli=100;
+    p=Math.max(p,Math.min(asli,p+(Math.random()<0.35?0:Math.random()*14)));
+    bar.style.width=p+'%';
+    persen.textContent=Math.round(p)+'%';
+    if(p>=100){huruf();return}
+    setTimeout(loading,120);
+  }
+  loading();
+  function huruf(){
+    const spans=splash.querySelectorAll('#judul span');
+    spans.forEach((s,i)=>setTimeout(()=>s.classList.add('muncul'),250+i*120));
+    setTimeout(()=>{
+      splash.classList.add('boom');
+      setTimeout(()=>splash.classList.add('pudar'),520);
+      setTimeout(()=>{sessionStorage.setItem('vexraa_splash','1');splash.remove()},1120);
+    },250+spans.length*120+750);
+  }
+})();
+  </script>
 
 <!-- LOGIN PAGE -->
 <div id="loginPage" class="page active">
@@ -4734,100 +4832,6 @@ addEventListener('resize',render);render();
 })();
 </script>
 <!-- ===== AKHIR MODUL TESTIMONI KOMIK LENGKAP ===== -->
-<script>
-(function(){
-  const anti=document.createElement('style');
-  anti.textContent='html,body{overscroll-behavior:none}';
-  document.head.appendChild(anti);
-
-  const vexStyle=document.createElement('style');
-  vexStyle.textContent='#vexbar{position:fixed;top:0;left:0;height:4px;width:0;background:#000;z-index:99999;opacity:0;transition:width .4s ease,opacity .3s}';
-  document.head.appendChild(vexStyle);
-
-  const vexbar=document.createElement('div');
-  vexbar.id='vexbar';
-  document.body.appendChild(vexbar);
-  function jalan(){
-    vexbar.style.opacity='1';
-    vexbar.style.width='0';
-    requestAnimationFrame(()=>vexbar.style.width='85%');
-    setTimeout(()=>{vexbar.style.width='100%';setTimeout(()=>vexbar.style.opacity='0',350)},2500);
-  }
-  document.addEventListener('click',function(e){
-    const t=e.target.closest('a,button');
-    if(!t)return;
-    if(t.tagName==='A'&&(!t.getAttribute('href')||t.getAttribute('href').startsWith('#')))return;
-    jalan();
-  });
-  document.addEventListener('submit',jalan);
-
-  if(sessionStorage.getItem('vexraa_splash'))return;
-
-  const font=document.createElement('link');
-  font.rel='stylesheet';
-  font.href='https://fonts.googleapis.com/css2?family=Bangers&display=swap';
-  document.head.appendChild(font);
-
-  const style=document.createElement('style');
-  style.textContent=`
-  #splash{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#fff;transition:opacity .55s ease}
-  #splash.pudar{opacity:0;pointer-events:none}
-  .bar-wrap{position:absolute;left:8%;right:8%;bottom:40%;height:30px;border:5px solid #000;background:#fff;box-shadow:8px 8px 0 #000;transform:rotate(-1.5deg)}
-  #bar{height:100%;width:0;background:repeating-linear-gradient(45deg,#000 0 14px,#fff 14px 28px);transition:width .35s ease}
-  #persen{position:absolute;left:0;right:0;bottom:34%;text-align:center;font-family:Bangers,cursive;font-size:30px;letter-spacing:3px}
-  #judul{position:absolute;left:0;right:0;bottom:50%;text-align:center;font-family:Bangers,cursive;font-size:64px;letter-spacing:4px;color:#fff;-webkit-text-stroke:3px #000;text-shadow:5px 5px 0 #000;z-index:2;white-space:nowrap}
-  #judul span{display:inline-block;opacity:0;will-change:transform,opacity,filter}
-  #judul span.muncul{animation:jatuh .45s cubic-bezier(.2,1.6,.4,1) forwards}
-  @keyframes jatuh{0%{opacity:0;transform:translateY(-180px) rotate(-30deg) scale(2)}60%{opacity:1;transform:translateY(14px) rotate(5deg) scale(.92)}80%{transform:translateY(-8px) rotate(-3deg) scale(1.05)}100%{opacity:1;transform:translateY(0) rotate(-2deg) scale(1)}}
-  #kilat{position:absolute;inset:0;background:#fff;opacity:0;z-index:3;pointer-events:none}
-  #splash.boom #kilat{animation:kilat .45s ease-out forwards}
-  @keyframes kilat{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
-  #splash.boom #judul span{animation:larut .65s cubic-bezier(.2,.7,.3,1) forwards}
-  @keyframes larut{0%{opacity:1;transform:translate(0,0) rotate(-2deg) scale(1);filter:blur(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.25);filter:blur(4px)}}
-  #splash.boom .bar-wrap,#splash.boom #persen{animation:hilang .2s forwards}
-  @keyframes hilang{to{opacity:0}}`;
-  document.head.appendChild(style);
-
-  const splash=document.createElement('div');
-  splash.id='splash';
-  splash.innerHTML=`
-    <div id="judul"><span style="--x:-85px;--y:-35px;--r:-9deg">V</span><span style="--x:-68px;--y:28px;--r:7deg">E</span><span style="--x:-50px;--y:-42px;--r:10deg">X</span><span style="--x:-32px;--y:34px;--r:-8deg">R</span><span style="--x:-14px;--y:-45px;--r:6deg">A</span><span style="--x:5px;--y:38px;--r:-6deg">A</span><span>&nbsp;</span><span style="--x:24px;--y:-40px;--r:8deg">L</span><span style="--x:43px;--y:30px;--r:-9deg">O</span><span style="--x:62px;--y:-32px;--r:7deg">G</span><span style="--x:82px;--y:24px;--r:-10deg">O</span></div>
-    <div class="bar-wrap"><div id="bar"></div></div>
-    <div id="persen">0%</div>
-    <div id="kilat"></div>`;
-  document.body.appendChild(splash);
-
-  const bar=splash.querySelector('#bar'),persen=splash.querySelector('#persen');
-  let p=0;
-  function loading(){
-    if(p>=100){persen.textContent='100%';huruf();return}
-    p=Math.min(100,p+Math.random()*13+3);
-    bar.style.width=p+'%';
-    persen.textContent=Math.round(p)+'%';
-    let jeda=Math.random()<.22?420+Math.random()*380:130+Math.random()*200;
-    setTimeout(loading,jeda);
-  }
-  loading();
-  function huruf(){
-    const spans=splash.querySelectorAll('#judul span');
-    spans.forEach((s,i)=>setTimeout(()=>s.classList.add('muncul'),250+i*120));
-    setTimeout(()=>{
-      splash.classList.add('boom');
-      setTimeout(()=>splash.classList.add('pudar'),520);
-      setTimeout(()=>{sessionStorage.setItem('vexraa_splash','1');splash.remove()},1120);
-    },250+spans.length*120+750);
-  }
-})();
-</script>
-<script>
-window.addEventListener('load',function(){
-  setTimeout(function(){
-    var urls=[...new Set(document.documentElement.innerHTML.match(/https:\/\/i\.postimg\.cc\/[^\s"'\)]+/g)||[])];
-    urls.forEach(function(u,i){
-      setTimeout(function(){var img=new Image();img.src=u;},i*150);
-    });
-  },1000);
-});
 </script>
 </body>
 </html>
