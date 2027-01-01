@@ -4735,7 +4735,32 @@ addEventListener('resize',render);render();
 <!-- ===== AKHIR MODUL TESTIMONI KOMIK LENGKAP ===== -->
 <script>
 (function(){
-  if(localStorage.getItem('vexraa_splash'))return;
+  const anti=document.createElement('style');
+  anti.textContent='html,body{overscroll-behavior:none}';
+  document.head.appendChild(anti);
+
+  const vexStyle=document.createElement('style');
+  vexStyle.textContent='#vexbar{position:fixed;top:0;left:0;height:4px;width:0;background:#000;z-index:99999;opacity:0;transition:width .4s ease,opacity .3s}';
+  document.head.appendChild(vexStyle);
+
+  const vexbar=document.createElement('div');
+  vexbar.id='vexbar';
+  document.body.appendChild(vexbar);
+  function jalan(){
+    vexbar.style.opacity='1';
+    vexbar.style.width='0';
+    requestAnimationFrame(()=>vexbar.style.width='85%');
+    setTimeout(()=>{vexbar.style.width='100%';setTimeout(()=>vexbar.style.opacity='0',350)},2500);
+  }
+  document.addEventListener('click',function(e){
+    const t=e.target.closest('a,button');
+    if(!t)return;
+    if(t.tagName==='A'&&(!t.getAttribute('href')||t.getAttribute('href').startsWith('#')))return;
+    jalan();
+  });
+  document.addEventListener('submit',jalan);
+
+  if(sessionStorage.getItem('vexraa_splash'))return;
 
   const font=document.createElement('link');
   font.rel='stylesheet';
@@ -4788,10 +4813,11 @@ addEventListener('resize',render);render();
     setTimeout(()=>{
       splash.classList.add('boom');
       setTimeout(()=>splash.classList.add('pudar'),520);
-      setTimeout(()=>{localStorage.setItem('vexraa_splash','1');splash.remove()},1120);
+      setTimeout(()=>{sessionStorage.setItem('vexraa_splash','1');splash.remove()},1120);
     },250+spans.length*120+750);
   }
 })();
+</script>
 </script>
 </body>
 </html>
