@@ -1,23 +1,27 @@
-const CACHE = "vexraa-v2";
-const IMG_CACHE = "vexraa-img-v1";
+const CACHE = "vexraa-v3";
+const IMG_CACHE = "vexraa-img-v2";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.json", "./icon-192.jpg", "./icon-512.jpg"])));
+  e.waitUntil(
+    caches.open(CACHE).then((c) =>
+      c.addAll(["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"])
+    )
+  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE && k !== IMG_CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== IMG_CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
 
-  if (url.hostname === "i.postimg.cc") {
+  if (url.pathname.includes("/assets/")) {
     e.respondWith(
       caches.open(IMG_CACHE).then(async (cache) => {
         const cached = await cache.match(e.request);
@@ -30,5 +34,13 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(e.request))
+  );
 });
